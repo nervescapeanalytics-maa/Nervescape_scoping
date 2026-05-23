@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nervescape — A Future Skills & Innovation Ecosystem for Young Minds</title>
+<meta name="description" content="Nervescape Vision Document — Reimagining education for Tier-2 & Tier-3 India through curiosity, creativity, robotics, AI and real-world innovation." />
+
+<!-- Fonts (Microsoft Fluent style) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<!-- AOS animations -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+  :root{
+    --ms-blue:#0078D4;
+    --ms-blue-dark:#005A9E;
+    --ms-blue-light:#50A0E0;
+    --ms-cyan:#00B7C3;
+    --ms-purple:#5C2D91;
+    --ms-magenta:#B4009E;
+    --ms-orange:#D83B01;
+    --ms-yellow:#FFB900;
+    --ms-green:#107C10;
+    --ms-red:#E81123;
+    --bg:#0a0e1a;
+    --bg-2:#10172a;
+    --surface:rgba(255,255,255,0.04);
+    --surface-2:rgba(255,255,255,0.07);
+    --border:rgba(255,255,255,0.10);
+    --text:#EAF1FB;
+    --text-dim:#A8B4C8;
+    --text-muted:#7C8AA3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Animated background blobs */
+  .bg-glow{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .bg-glow::before,.bg-glow::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(120px);opacity:.35;
+    animation:float 18s ease-in-out infinite alternate;
+  }
+  .bg-glow::before{width:600px;height:600px;background:radial-gradient(circle,#0078D4,transparent 70%);top:-150px;left:-150px}
+  .bg-glow::after{width:700px;height:700px;background:radial-gradient(circle,#5C2D91,transparent 70%);bottom:-200px;right:-200px;animation-delay:-9s}
+  @keyframes float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(80px,60px) scale(1.15)}}
+
+  /* Navbar */
+  .nav{
+    position:sticky;top:0;z-index:100;
+    backdrop-filter:saturate(180%) blur(20px);
+    background:rgba(10,14,26,0.75);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{max-width:1280px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem;letter-spacing:.3px}
+  .brand-mark{
+    width:36px;height:36px;border-radius:9px;
+    background:conic-gradient(from 45deg,#0078D4,#00B7C3,#5C2D91,#B4009E,#0078D4);
+    display:grid;place-items:center;color:#fff;font-weight:900;
+    box-shadow:0 8px 24px rgba(0,120,212,.35);
+  }
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap}
+  .nav-links a{
+    color:var(--text-dim);text-decoration:none;font-size:.88rem;font-weight:500;
+    padding:8px 12px;border-radius:8px;transition:all .2s;
+  }
+  .nav-links a:hover{color:#fff;background:var(--surface)}
+  .nav-cta{
+    background:linear-gradient(135deg,#0078D4,#00B7C3);
+    padding:9px 18px;border-radius:8px;color:#fff !important;font-weight:600 !important;
+  }
+  @media(max-width:900px){.nav-links{display:none}}
+
+  /* Layout */
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  section{padding:90px 0;position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;border-radius:999px;
+    background:linear-gradient(135deg,rgba(0,120,212,.18),rgba(92,45,145,.18));
+    border:1px solid rgba(0,120,212,.35);
+    color:#9EC8EE;font-size:.78rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#00B7C3;box-shadow:0 0 12px #00B7C3;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  h1,h2,h3,h4{font-family:'Inter',sans-serif;letter-spacing:-0.02em;line-height:1.15}
+  h1{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800}
+  h2{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:800;margin-bottom:14px}
+  h3{font-size:1.35rem;font-weight:700;margin-bottom:10px}
+  h4{font-size:1.05rem;font-weight:600}
+  .gradient-text{
+    background:linear-gradient(135deg,#50A0E0 0%,#00B7C3 40%,#B4009E 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  p{color:var(--text-dim)}
+  .lead{font-size:1.12rem;color:var(--text-dim);max-width:780px;margin:0 auto 36px}
+  .center{text-align:center}
+
+  /* HERO */
+  .hero{padding:90px 0 60px;text-align:center}
+  .hero h1{margin-bottom:22px}
+  .hero .lead{font-size:1.2rem;max-width:820px;margin:0 auto 32px}
+  .hero-tag{
+    display:inline-block;padding:8px 20px;border-radius:999px;
+    background:rgba(0,183,195,.1);border:1px solid rgba(0,183,195,.4);
+    color:#7FE3EC;font-weight:600;font-size:.95rem;margin-bottom:24px;
+  }
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .btn{
+    padding:13px 26px;border-radius:10px;font-weight:600;font-size:.95rem;
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;cursor:pointer;border:none;
+  }
+  .btn-primary{background:linear-gradient(135deg,#0078D4,#00B7C3);color:#fff;box-shadow:0 10px 30px rgba(0,120,212,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,120,212,.55)}
+  .btn-ghost{background:var(--surface);color:#fff;border:1px solid var(--border)}
+  .btn-ghost:hover{background:var(--surface-2)}
+
+  /* KPI strip */
+  .kpis{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px;
+  }
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    border:1px solid var(--border);border-radius:16px;padding:22px;
+    backdrop-filter:blur(20px);transition:transform .3s,border-color .3s;
+  }
+  .kpi:hover{transform:translateY(-4px);border-color:rgba(0,183,195,.5)}
+  .kpi .num{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,#50A0E0,#00B7C3);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+  .kpi .lbl{font-size:.85rem;color:var(--text-muted);margin-top:6px;font-weight:500}
+  .kpi .src{font-size:.72rem;color:var(--text-muted);margin-top:8px;opacity:.7}
+
+  /* Cards */
+  .card{
+    background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    border:1px solid var(--border);border-radius:18px;padding:28px;
+    backdrop-filter:blur(20px);transition:all .3s;height:100%;
+  }
+  .card:hover{border-color:rgba(0,120,212,.5);transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .card-icon{
+    width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;
+    background:linear-gradient(135deg,rgba(0,120,212,.2),rgba(0,183,195,.2));
+    border:1px solid rgba(0,183,195,.3);color:#7FE3EC;
+  }
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  @media(max-width:900px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+  /* Chart container */
+  .chart-card{
+    background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+    border:1px solid var(--border);border-radius:18px;padding:26px;
+  }
+  .chart-card h3{margin-bottom:6px}
+  .chart-card .sub{font-size:.85rem;color:var(--text-muted);margin-bottom:18px}
+  .chart-wrap{position:relative;height:320px}
+
+  /* Tabs (interactive) */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;justify-content:center}
+  .tab{
+    padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.9rem;
+    background:var(--surface);border:1px solid var(--border);color:var(--text-dim);transition:all .2s;
+  }
+  .tab.active{background:linear-gradient(135deg,#0078D4,#00B7C3);color:#fff;border-color:transparent}
+  .tab-panel{display:none;animation:fadeIn .4s}
+  .tab-panel.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Pillar list */
+  .pillar{
+    display:flex;gap:16px;padding:18px;border-radius:14px;background:var(--surface);
+    border:1px solid var(--border);margin-bottom:14px;transition:all .25s;
+  }
+  .pillar:hover{border-color:rgba(0,183,195,.5);background:var(--surface-2)}
+  .pillar-letter{
+    width:42px;height:42px;border-radius:10px;flex-shrink:0;
+    background:linear-gradient(135deg,#5C2D91,#B4009E);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.05rem;
+  }
+
+  /* Timeline (age groups) */
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+  @media(max-width:900px){.timeline{grid-template-columns:1fr}}
+  .tl-step{
+    position:relative;padding:26px;border-radius:18px;
+    background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+    border:1px solid var(--border);
+  }
+  .tl-step .age{
+    display:inline-block;padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:700;
+    margin-bottom:14px;letter-spacing:.5px;
+  }
+  .tl-step.s1 .age{background:rgba(0,183,195,.15);color:#7FE3EC;border:1px solid rgba(0,183,195,.4)}
+  .tl-step.s2 .age{background:rgba(255,185,0,.15);color:#FFD966;border:1px solid rgba(255,185,0,.4)}
+  .tl-step.s3 .age{background:rgba(180,0,158,.15);color:#FF8FE6;border:1px solid rgba(180,0,158,.4)}
+  .tl-step ul{list-style:none;padding:0}
+  .tl-step li{padding:6px 0;color:var(--text-dim);font-size:.92rem;display:flex;gap:10px;align-items:flex-start}
+  .tl-step li::before{content:"";width:6px;height:6px;border-radius:50%;background:#00B7C3;margin-top:9px;flex-shrink:0}
+
+  /* Career table */
+  .career-table{
+    width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);
+    border-radius:16px;overflow:hidden;border:1px solid var(--border);
+  }
+  .career-table th{
+    background:rgba(0,120,212,.15);color:#9EC8EE;font-weight:700;text-align:left;
+    padding:14px 18px;font-size:.85rem;letter-spacing:.5px;text-transform:uppercase;
+  }
+  .career-table td{padding:14px 18px;border-top:1px solid var(--border);font-size:.95rem}
+  .career-table tr:hover td{background:var(--surface-2)}
+  .badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:.78rem;font-weight:700}
+  .b-very{background:rgba(232,17,35,.18);color:#FF8A95}
+  .b-high{background:rgba(0,183,195,.18);color:#7FE3EC}
+  .b-grow{background:rgba(255,185,0,.18);color:#FFD966}
+  .b-mass{background:rgba(180,0,158,.2);color:#FF8FE6}
+
+  /* Comparison */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+  @media(max-width:900px){.compare{grid-template-columns:1fr}}
+  .col{padding:26px;border-radius:18px}
+  .col.bad{background:linear-gradient(160deg,rgba(232,17,35,.12),rgba(232,17,35,.02));border:1px solid rgba(232,17,35,.25)}
+  .col.good{background:linear-gradient(160deg,rgba(16,124,16,.15),rgba(16,124,16,.02));border:1px solid rgba(16,124,16,.3)}
+  .col h3{display:flex;align-items:center;gap:10px}
+  .col ul{list-style:none;padding:0;margin-top:14px}
+  .col li{padding:8px 0;display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--text-dim)}
+  .col.bad li::before{content:"✕";color:#FF8A95;font-weight:800;flex-shrink:0;width:18px}
+  .col.good li::before{content:"✓";color:#6FCF6F;font-weight:800;flex-shrink:0;width:18px}
+
+  /* Formula */
+  .formula{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px;
+  }
+  @media(max-width:700px){.formula{grid-template-columns:1fr}}
+  .f-box{
+    text-align:center;padding:28px 20px;border-radius:16px;
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));
+    border:1px solid var(--border);
+  }
+  .f-box .pct{font-size:3rem;font-weight:900;line-height:1;background:linear-gradient(135deg,#0078D4,#00B7C3);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .f-box .lbl{margin-top:10px;font-weight:600;color:#fff}
+  .f-box .desc{margin-top:6px;font-size:.85rem;color:var(--text-muted)}
+
+  /* CTA */
+  .cta-banner{
+    margin:80px 0 40px;padding:60px 40px;border-radius:24px;text-align:center;
+    background:linear-gradient(135deg,rgba(0,120,212,.25),rgba(92,45,145,.25),rgba(180,0,158,.2));
+    border:1px solid rgba(0,183,195,.4);position:relative;overflow:hidden;
+  }
+  .cta-banner::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 30%,rgba(0,183,195,.3),transparent 50%),
+               radial-gradient(circle at 70% 70%,rgba(180,0,158,.3),transparent 50%);
+    z-index:0;
+  }
+  .cta-banner > *{position:relative;z-index:1}
+
+  /* References */
+  .refs{font-size:.85rem;color:var(--text-muted)}
+  .refs ol{padding-left:22px}
+  .refs li{padding:6px 0}
+  .refs a{color:#7FE3EC;text-decoration:none}
+  .refs a:hover{text-decoration:underline}
+
+  footer{padding:50px 0 30px;border-top:1px solid var(--border);text-align:center;color:var(--text-muted);font-size:.88rem}
+  footer .brand{justify-content:center;margin-bottom:12px}
+
+  /* Section divider */
+  .sec-num{
+    display:inline-block;font-size:.85rem;font-weight:700;color:#7FE3EC;letter-spacing:2px;
+    background:rgba(0,183,195,.1);padding:5px 12px;border-radius:6px;margin-bottom:10px;
+  }
+  /* Highlight quote */
+  .quote{
+    margin:30px 0;padding:24px 28px;border-left:4px solid #00B7C3;
+    background:rgba(0,183,195,.06);border-radius:0 14px 14px 0;
+    font-size:1.1rem;font-style:italic;color:#EAF1FB;
+  }
+
+  /* Progress bar visual */
+  .pbar{height:8px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-top:8px}
+  .pbar span{display:block;height:100%;background:linear-gradient(90deg,#0078D4,#00B7C3);border-radius:99px;transition:width 1.5s ease}
+
+  /* What Nervescape Provides — premium grid */
+  .provides-grid{
+    display:grid;gap:22px;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  }
+  .provide-card{
+    position:relative;overflow:hidden;
+    padding:34px 26px 26px;
+    background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+    border:1px solid var(--border);border-radius:18px;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,background .3s;
+  }
+  .provide-card::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 0% 0%,rgba(0,183,195,.22),transparent 55%),
+               radial-gradient(circle at 100% 100%,rgba(180,0,158,.18),transparent 55%);
+    opacity:0;transition:opacity .4s ease;pointer-events:none;
+  }
+  .provide-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(0,183,195,.5);
+    box-shadow:0 18px 40px -18px rgba(0,183,195,.35), 0 2px 0 rgba(255,255,255,.04) inset;
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  }
+  .provide-card:hover::before{opacity:1}
+  .provide-card > *{position:relative;z-index:1}
+  .provide-card .p-num{
+    position:absolute;top:14px;right:18px;
+    font-family:'Inter',sans-serif;font-weight:800;font-size:1.55rem;
+    background:linear-gradient(135deg,#00B7C3,#5C2D91);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    opacity:.55;letter-spacing:1px;
+  }
+  .provide-card .p-icon{
+    width:54px;height:54px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,rgba(0,120,212,.28),rgba(0,183,195,.22));
+    border:1px solid rgba(0,183,195,.35);
+    color:#7FE3EC;margin-bottom:16px;
+    transition:transform .35s ease, background .3s;
+  }
+  .provide-card:hover .p-icon{
+    transform:scale(1.08) rotate(-3deg);
+    background:linear-gradient(135deg,rgba(0,183,195,.4),rgba(180,0,158,.3));
+  }
+  .provide-card .p-icon svg{width:26px;height:26px}
+  .provide-card h4{margin:0 0 8px;font-size:1.05rem;color:#EAF1FB}
+  .provide-card p{margin:0;color:var(--text-muted);font-size:.92rem;line-height:1.55}
+
+  /* Core 21st-Century Skills — premium colorful cards */
+  .skills-grid{
+    display:grid;gap:22px;margin-top:36px;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  @media(max-width:1000px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.skills-grid{grid-template-columns:1fr}}
+  .skill-card{
+    position:relative;overflow:hidden;
+    padding:30px 24px 26px;border-radius:20px;
+    background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    border:1px solid var(--border);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;
+    isolation:isolate;
+  }
+  .skill-card::after{
+    content:"";position:absolute;inset:0;z-index:-1;opacity:.0;
+    transition:opacity .4s ease;
+    background:var(--sc-grad,linear-gradient(135deg,#0078D4,#00B7C3));
+  }
+  .skill-card:hover{
+    transform:translateY(-8px) rotate(-.4deg);
+    border-color:var(--sc-border,rgba(0,183,195,.55));
+    box-shadow:0 24px 50px -20px var(--sc-shadow,rgba(0,183,195,.5));
+  }
+  .skill-card:hover::after{opacity:.10}
+  .skill-shape{
+    position:absolute;right:-30px;top:-30px;width:140px;height:140px;
+    border-radius:30px;transform:rotate(18deg);
+    background:var(--sc-grad,linear-gradient(135deg,#0078D4,#00B7C3));
+    opacity:.18;filter:blur(2px);
+    transition:transform .6s ease,opacity .4s ease;
+    z-index:0;
+  }
+  .skill-card:hover .skill-shape{transform:rotate(28deg) scale(1.15);opacity:.32}
+  .skill-card > *:not(.skill-shape){position:relative;z-index:1}
+  .skill-icon{
+    width:58px;height:58px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--sc-grad,linear-gradient(135deg,#0078D4,#00B7C3));
+    color:#fff;box-shadow:0 12px 28px -8px var(--sc-shadow,rgba(0,183,195,.6));
+    margin-bottom:18px;
+    transition:transform .4s ease;
+  }
+  .skill-card:hover .skill-icon{transform:scale(1.1) rotate(-6deg)}
+  .skill-icon svg{width:28px;height:28px}
+  .skill-card h4{font-size:1.08rem;color:#fff;margin:0 0 6px}
+  .skill-card p{margin:0;font-size:.88rem;color:var(--text-muted);line-height:1.55}
+  /* Color variants */
+  .s-blue   {--sc-grad:linear-gradient(135deg,#0078D4,#50A0E0);--sc-border:rgba(0,120,212,.6);--sc-shadow:rgba(0,120,212,.45)}
+  .s-cyan   {--sc-grad:linear-gradient(135deg,#00B7C3,#7FE3EC);--sc-border:rgba(0,183,195,.6);--sc-shadow:rgba(0,183,195,.45)}
+  .s-magenta{--sc-grad:linear-gradient(135deg,#B4009E,#FF4FB8);--sc-border:rgba(180,0,158,.6);--sc-shadow:rgba(180,0,158,.45)}
+  .s-purple {--sc-grad:linear-gradient(135deg,#5C2D91,#9B59D9);--sc-border:rgba(92,45,145,.7);--sc-shadow:rgba(92,45,145,.5)}
+  .s-green  {--sc-grad:linear-gradient(135deg,#107C10,#4CC04C);--sc-border:rgba(76,192,76,.55);--sc-shadow:rgba(16,124,16,.45)}
+  .s-yellow {--sc-grad:linear-gradient(135deg,#FFB900,#FFD966);--sc-border:rgba(255,185,0,.55);--sc-shadow:rgba(255,185,0,.45)}
+  .s-orange {--sc-grad:linear-gradient(135deg,#D83B01,#FF7A45);--sc-border:rgba(216,59,1,.55);--sc-shadow:rgba(216,59,1,.45)}
+  .s-red    {--sc-grad:linear-gradient(135deg,#E81123,#FF6B7A);--sc-border:rgba(232,17,35,.55);--sc-shadow:rgba(232,17,35,.45)}
+
+  /* ===== Reality Pyramid ===== */
+  .reality-block{position:relative}
+  .pyramid{
+    display:flex;flex-direction:column;gap:14px;margin-top:30px;
+    max-width:1080px;margin-left:auto;margin-right:auto;
+  }
+  .pyr-row{
+    position:relative;display:flex;gap:22px;align-items:stretch;
+    padding:22px 26px;border-radius:18px;overflow:hidden;
+    background:linear-gradient(135deg,var(--py-c1),var(--py-c2));
+    border:1px solid var(--py-border,rgba(255,255,255,.12));
+    box-shadow:0 18px 40px -22px var(--py-shadow,rgba(0,0,0,.5));
+    transition:transform .35s ease;
+  }
+  .pyr-row::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.10),transparent 55%),
+               radial-gradient(circle at 0% 100%,rgba(0,0,0,.25),transparent 60%);
+  }
+  .pyr-row:hover{transform:translateX(6px)}
+  .pyr-row > *{position:relative;z-index:1}
+  .pyr-tag{
+    flex-shrink:0;min-width:120px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.9rem;font-weight:900;color:#fff;
+    letter-spacing:.5px;text-shadow:0 2px 12px rgba(0,0,0,.4);
+    background:rgba(255,255,255,.10);border-radius:14px;
+    border:1px solid rgba(255,255,255,.18);
+    padding:14px 18px;
+  }
+  .pyr-body h4{color:#fff;font-size:1.15rem;margin:2px 0 6px}
+  .pyr-body p{color:rgba(255,255,255,.86);margin:0;font-size:.95rem;line-height:1.6}
+  .pyr-top   {--py-c1:#0078D4;--py-c2:#5C2D91;--py-border:rgba(0,183,195,.45);--py-shadow:rgba(0,120,212,.55);width:60%;margin:0 auto}
+  .pyr-mid   {--py-c1:#5C2D91;--py-c2:#B4009E;--py-border:rgba(180,0,158,.4);--py-shadow:rgba(180,0,158,.45);width:80%;margin:0 auto}
+  .pyr-base  {--py-c1:#0a0e1a;--py-c2:#1a2238;--py-border:rgba(232,17,35,.4);--py-shadow:rgba(232,17,35,.3);width:100%}
+  @media(max-width:700px){
+    .pyr-row{flex-direction:column;gap:14px}
+    .pyr-top,.pyr-mid,.pyr-base{width:100%}
+    .pyr-tag{min-width:auto;font-size:1.5rem;padding:10px 14px}
+  }
+
+  /* ===== Dotted grid section accent ===== */
+  .pattern-dots{position:relative}
+  .pattern-dots::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:radial-gradient(rgba(0,183,195,.18) 1px,transparent 1px);
+    background-size:22px 22px;
+    mask-image:radial-gradient(ellipse at center,#000 35%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 35%,transparent 75%);
+  }
+  .pattern-dots > *{position:relative;z-index:1}
+
+  /* ===== Premium colorful card variants (used on Who We Serve, Why Choose, Coaching Trap, Categories, Mission) ===== */
+  .card.cv{
+    position:relative;overflow:hidden;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;
+    border:1px solid var(--cv-border,rgba(255,255,255,.10));
+  }
+  .card.cv::before{
+    content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;
+    border-radius:34px;transform:rotate(20deg);
+    background:var(--cv-grad,linear-gradient(135deg,#0078D4,#00B7C3));
+    opacity:.16;filter:blur(2px);
+    transition:transform .6s ease,opacity .4s ease;
+    z-index:0;
+  }
+  .card.cv:hover{
+    transform:translateY(-6px);
+    border-color:var(--cv-border-h,rgba(0,183,195,.55));
+    box-shadow:0 24px 50px -22px var(--cv-shadow,rgba(0,183,195,.45));
+  }
+  .card.cv:hover::before{transform:rotate(32deg) scale(1.15);opacity:.28}
+  .card.cv > *{position:relative;z-index:1}
+  .card.cv .card-icon{
+    background:var(--cv-grad,linear-gradient(135deg,#0078D4,#00B7C3));
+    color:#fff;border-color:transparent;
+    box-shadow:0 10px 24px -8px var(--cv-shadow,rgba(0,183,195,.5));
+  }
+  .cv-blue   {--cv-grad:linear-gradient(135deg,#0078D4,#50A0E0);--cv-border-h:rgba(0,120,212,.6);--cv-shadow:rgba(0,120,212,.45)}
+  .cv-cyan   {--cv-grad:linear-gradient(135deg,#00B7C3,#7FE3EC);--cv-border-h:rgba(0,183,195,.6);--cv-shadow:rgba(0,183,195,.45)}
+  .cv-magenta{--cv-grad:linear-gradient(135deg,#B4009E,#FF4FB8);--cv-border-h:rgba(180,0,158,.6);--cv-shadow:rgba(180,0,158,.45)}
+  .cv-purple {--cv-grad:linear-gradient(135deg,#5C2D91,#9B59D9);--cv-border-h:rgba(92,45,145,.7);--cv-shadow:rgba(92,45,145,.5)}
+  .cv-green  {--cv-grad:linear-gradient(135deg,#107C10,#4CC04C);--cv-border-h:rgba(76,192,76,.55);--cv-shadow:rgba(16,124,16,.45)}
+  .cv-yellow {--cv-grad:linear-gradient(135deg,#FFB900,#FFD966);--cv-border-h:rgba(255,185,0,.55);--cv-shadow:rgba(255,185,0,.45)}
+  .cv-orange {--cv-grad:linear-gradient(135deg,#D83B01,#FF7A45);--cv-border-h:rgba(216,59,1,.55);--cv-shadow:rgba(216,59,1,.45)}
+  .cv-red    {--cv-grad:linear-gradient(135deg,#E81123,#FF6B7A);--cv-border-h:rgba(232,17,35,.55);--cv-shadow:rgba(232,17,35,.45)}
+
+  /* ===== Vibrant Formula boxes ===== */
+  .formula .f-box{
+    position:relative;overflow:hidden;
+    border:1px solid var(--fb-border,rgba(255,255,255,.10));
+    transition:transform .35s ease,box-shadow .35s ease,border-color .3s;
+  }
+  .formula .f-box::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:var(--fb-grad,linear-gradient(160deg,rgba(0,120,212,.16),rgba(0,183,195,.04)));
+  }
+  .formula .f-box::after{
+    content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:30px;
+    transform:rotate(18deg);
+    background:var(--fb-blob,linear-gradient(135deg,#0078D4,#00B7C3));opacity:.18;filter:blur(2px);
+    transition:transform .5s ease,opacity .4s ease;
+  }
+  .formula .f-box:hover{transform:translateY(-6px);box-shadow:0 22px 44px -18px var(--fb-shadow,rgba(0,120,212,.45));border-color:var(--fb-border-h,rgba(0,183,195,.55))}
+  .formula .f-box:hover::after{transform:rotate(28deg) scale(1.15);opacity:.32}
+  .formula .f-box > *{position:relative;z-index:1}
+  .formula .f-box .pct{background:var(--fb-pct,linear-gradient(135deg,#50A0E0,#00B7C3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .fb-blue   {--fb-grad:linear-gradient(160deg,rgba(0,120,212,.22),rgba(0,120,212,.04));--fb-blob:linear-gradient(135deg,#0078D4,#50A0E0);--fb-pct:linear-gradient(135deg,#50A0E0,#0078D4);--fb-border-h:rgba(0,120,212,.6);--fb-shadow:rgba(0,120,212,.45)}
+  .fb-cyan   {--fb-grad:linear-gradient(160deg,rgba(0,183,195,.22),rgba(0,183,195,.04));--fb-blob:linear-gradient(135deg,#00B7C3,#7FE3EC);--fb-pct:linear-gradient(135deg,#7FE3EC,#00B7C3);--fb-border-h:rgba(0,183,195,.6);--fb-shadow:rgba(0,183,195,.45)}
+  .fb-magenta{--fb-grad:linear-gradient(160deg,rgba(180,0,158,.22),rgba(180,0,158,.04));--fb-blob:linear-gradient(135deg,#B4009E,#FF4FB8);--fb-pct:linear-gradient(135deg,#FF8FE6,#B4009E);--fb-border-h:rgba(180,0,158,.6);--fb-shadow:rgba(180,0,158,.45)}
+
+  /* Print */
+  @media print{
+    .nav,.bg-glow,.hero-cta{display:none}
+    body{background:#fff;color:#000}
+    section{page-break-inside:avoid;padding:30px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="Nervescape-Vision-Document.html" style="text-decoration:none;color:inherit">
+      <div class="brand-mark">N</div>
+      <span>Nervescape</span>
+    </a>
+    <div class="nav-links">
+      <a href="Nervescape-Vision-Document.html">Vision</a>
+      <a href="about.html">About</a>
+      <a href="references.html">References</a>
+      <a href="contact.html" class="nav-cta">Partner With Us</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero wrap">
+  <div class="eyebrow"><span class="dot"></span> Vision Document · 2026</div>
+  <h1>A Future Skills & Innovation <br/><span class="gradient-text">Ecosystem for Young Minds</span></h1>
+  <p class="lead">
+    India doesn't have a talent shortage. It has an <strong>exposure shortage</strong>, a <strong>mentorship shortage</strong>,
+    and a <strong>practical-learning shortage</strong> — especially outside metro cities.
+    Nervescape is the bridge between school education and AI-driven future careers.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#mission">Explore Our Vision →</a>
+    <a class="btn btn-ghost" href="#problem">See the Data</a>
+  </div>
+
+  <div class="kpis" data-aos="fade-up">
+    <div class="kpi">
+      <div class="num"><span data-count="37">0</span>L+</div>
+      <div class="lbl">Students registered for JEE Main + NEET-UG in 2025</div>
+      <div class="src">Source: <a href="https://www.nta.ac.in/" target="_blank" rel="noopener" style="color:#7FE3EC">NTA Press Releases, 2025</a></div>
+    </div>
+    <div class="kpi">
+      <div class="num"><span data-count="1">0</span>–<span data-count="2">0</span>%</div>
+      <div class="lbl">Actually reach top IITs / top Medical (NEET) seats each year</div>
+      <div class="src">Source: <a href="https://jeeadv.ac.in/" target="_blank" rel="noopener" style="color:#7FE3EC">JEE Advanced &amp; NEET 2025 cut-offs</a></div>
+    </div>
+    <div class="kpi">
+      <div class="num"><span data-count="45">0</span>%</div>
+      <div class="lbl">Indian graduates still considered not job-ready in skills</div>
+      <div class="src">Source: <a href="https://wheebox.com/india-skills-report.htm" target="_blank" rel="noopener" style="color:#7FE3EC">India Skills Report 2025 (Wheebox &amp; CII)</a></div>
+    </div>
+    <div class="kpi">
+      <div class="num"><span data-count="39">0</span>%</div>
+      <div class="lbl">Of today's core skills will be disrupted or outdated by 2030</div>
+      <div class="src">Source: <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener" style="color:#7FE3EC">WEF Future of Jobs Report 2025</a></div>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION 1 — The Education Gap -->
+<section id="problem" class="wrap">
+  <div class="center" data-aos="fade-up">
+    <h2>The Education Gap in <span class="gradient-text">Indian Society</span></h2>
+    <p class="lead">A snapshot of where Indian education stands today — and why Tier-2 & Tier-3 cities face the biggest challenge.</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:40px" data-aos="fade-up">
+    <div class="chart-card">
+      <h3>Where Schools Focus vs Where Real Life Rewards</h3>
+      <div class="sub">% emphasis in classroom vs % importance in modern careers</div>
+      <div class="chart-wrap"><canvas id="chartFocus"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Tier-1 vs Tier-2/3 Exposure Gap</h3>
+      <div class="sub">Access to modern learning resources & ecosystems</div>
+      <div class="chart-wrap"><canvas id="chartTier"></canvas></div>
+    </div>
+  </div>
+
+  <!-- 5 Pillars of the Gap -->
+  <div style="margin-top:60px" data-aos="fade-up">
+    <h3 class="center" style="margin-bottom:24px">The 5 Biggest Challenges Faced by Students in Tier-2 & Tier-3 India</h3>
+    <div class="grid-2">
+      <div>
+        <div class="pillar">
+          <div class="pillar-letter">A</div>
+          <div>
+            <h4>Lack of Exposure — The Biggest Gap</h4>
+            <p>Students never meet industry professionals, never see real-world tech, never build projects, never experience innovation ecosystems. Metro kids get robotics labs, coding clubs, hackathons, internships. This creates a <strong>confidence gap</strong>, not just a skill gap.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-letter">B</div>
+          <div>
+            <h4>Theory-Based Education</h4>
+            <p>Schools reward memorization. Real world rewards problem-solving, communication, adaptability, creativity. Students become <em>"exam trained but life unprepared."</em></p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-letter">C</div>
+          <div>
+            <h4>Lack of Career Awareness</h4>
+            <p>Most students know only Doctor, Engineer, Government Job. They are unaware of AI, cloud, cybersecurity, product design, robotics, data science, creator economy, entrepreneurship — severely limiting ambition.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="pillar">
+          <div class="pillar-letter">D</div>
+          <div>
+            <h4>Weak English & Communication</h4>
+            <p>Interview fear, low confidence, inability to express ideas. Technically capable students get rejected because of communication barriers.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-letter">E</div>
+          <div>
+            <h4>Fear-Based Education</h4>
+            <p>Students study from fear of failure, social pressure, parental expectations — not curiosity. This <strong>kills innovation early</strong>.</p>
+          </div>
+        </div>
+        <div class="quote">
+          "India does not have a talent shortage. It has an exposure shortage, a mentorship shortage, and a career-awareness shortage — especially outside metro cities."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2 — IIT-JEE / NEET reality -->
+<section id="iit-neet" class="wrap">
+  <div class="center" data-aos="fade-up">
+    <h2>Why Parents Chase <span class="gradient-text">IIT-JEE & NEET</span> from Class 6</h2>
+    <p class="lead">A deeply cultural & economic obsession — and the harsh statistical reality behind it.</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:40px" data-aos="fade-up">
+    <div class="card">
+      <div class="card-icon"><i data-lucide="heart"></i></div>
+      <h3>The Emotional Reason</h3>
+      <p>For middle-class families: <strong>IIT = financial security</strong>, <strong>Doctor = social respect</strong>, <strong>Govt job = stability</strong>. Parents aren't chasing passion — they're chasing guaranteed survival, status, and family upliftment.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i data-lucide="trending-up"></i></div>
+      <h3>The Historical Reason</h3>
+      <p>Previous generations witnessed engineers landing jobs, doctors earning well, and IIT grads changing family income permanently. So IIT/NEET became <strong>emotional dreams</strong>, not just careers.</p>
+    </div>
+  </div>
+
+  <!-- Stats chart -->
+  <div class="grid-2" style="margin-top:30px" data-aos="fade-up">
+    <div class="chart-card">
+      <h3>JEE Advanced — The Funnel of Reality</h3>
+      <div class="sub">From aspirants to top IIT seats (approx. 2024 figures)</div>
+      <div class="chart-wrap"><canvas id="chartFunnel"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>NEET-UG — The Bottleneck</h3>
+      <div class="sub">~22.7 lakh aspirants vs ~1.18 lakh MBBS seats (2025)</div>
+      <div class="chart-wrap"><canvas id="chartNeet"></canvas></div>
+    </div>
+  </div>
+
+  <!-- JEE/NEET reality pyramid -->
+  <div class="reality-block" style="margin-top:70px" data-aos="fade-up">
+    <div class="center" style="margin-bottom:24px">
+      <div class="eyebrow"><span class="dot"></span> The Honest Math</div>
+      <h3 style="font-size:clamp(1.5rem,2.6vw,2rem)">The <span class="gradient-text">JEE &amp; NEET</span> Reality Pyramid</h3>
+      <p style="color:var(--text-muted);max-width:760px;margin:10px auto 0">Out of the ~37 lakh students who chase JEE Main + NEET-UG every year, only a tiny fraction reach the colleges they actually dreamed of. Here's the full picture.</p>
+    </div>
+
+    <div class="pyramid">
+      <div class="pyr-row pyr-top" data-aos="fade-right">
+        <div class="pyr-tag">1–2%</div>
+        <div class="pyr-body">
+          <h4>Top IITs &amp; MEDICAL COLLEGES / Top Govt Medical</h4>
+          <p>IIT Bombay / Delhi / Madras / Kanpur / Kharagpur, AIIMS Delhi, JIPMER and the handful of premium medical colleges. The original dream — reached by roughly <strong>40,000–60,000 students</strong> across both streams combined.</p>
+        </div>
+      </div>
+      <div class="pyr-row pyr-mid" data-aos="fade-right" data-aos-delay="100">
+        <div class="pyr-tag">3–4%</div>
+        <div class="pyr-body">
+          <h4>NITs, IIITs, BITS, Other IITs &amp; State Govt MBBS</h4>
+          <p>Strong second-tier engineering and medical institutions — about <strong>1.5–2 lakh students</strong> place into colleges that still offer credible placements or recognised medical degrees.</p>
+        </div>
+      </div>
+      <div class="pyr-row pyr-base" data-aos="fade-right" data-aos-delay="200">
+        <div class="pyr-tag">94–95%</div>
+        <div class="pyr-body">
+          <h4>Everyone Else — The Forgotten Majority</h4>
+          <p>The remaining <strong>~35 lakh students</strong> either land in low-tier private colleges with weak placements, drop a year to retry, fall into the UPSC/SSC/Banking exam-loop, or graduate without a clear career path. The single biggest mass-exit point in Indian education.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote" data-aos="fade-up" style="margin-top:36px">
+      <strong>The hidden cost:</strong> The 94–95% who don't make it spent <em>4 to 7 of their most formative years</em> exclusively on JEE/NEET prep. They never touched coding, design, communication, business, sport or the arts — so when the exam result arrives, they have <strong>nothing else to fall back on</strong>. That is the real tragedy — not the failure to crack an exam, but the absence of any other capability built alongside it.
+    </div>
+  </div>
+
+  <!-- The early-start trap -->
+  <div style="margin-top:60px" data-aos="fade-up">
+    <h3 class="center" style="margin-bottom:24px">The Class 6 &amp; Class 9 Coaching Trap</h3>
+    <div class="grid-3">
+      <div class="card cv cv-cyan">
+        <div class="card-icon"><i data-lucide="calendar-clock"></i></div>
+        <h3>Starting Too Early</h3>
+        <p>Top coaching brands now run dedicated <strong>IIT-JEE / NEET foundation programs from Class 6</strong>, and serious prep tracks from <strong>Class 9</strong>. Children lose 4–7 years of childhood, hobbies, sports and exploration to a single exam.</p>
+      </div>
+      <div class="card cv cv-yellow">
+        <div class="card-icon"><i data-lucide="indian-rupee"></i></div>
+        <h3>Family Financial Pressure</h3>
+        <p>Multi-year coaching packages cost ₹3–15 lakh per child. Tier-2/3 parents take loans, cut household spending, and migrate to Kota, Hyderabad, Delhi — betting everything on a single outcome they statistically cannot control.</p>
+      </div>
+      <div class="card cv cv-red">
+        <div class="card-icon"><i data-lucide="alert-triangle"></i></div>
+        <h3>Mental Health Cost</h3>
+        <p>Burnout, anxiety, depression and tragic suicides in Kota and similar hubs are now a national concern. Children rarely learn how to fail, recover, or pivot — because they were never taught that a Plan B exists.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- What happens after -->
+  <div style="margin-top:60px" data-aos="fade-up">
+    <h3 class="center" style="margin-bottom:24px">What Happens to the ~94% Who Don't Crack These Exams?</h3>
+    <div class="grid-3">
+      <div class="card cv cv-green">
+        <div class="card-icon"><i data-lucide="rocket"></i></div>
+        <h3>Category 1 — Adaptors</h3>
+        <p>Recover and learn coding, digital skills, business, freelancing, AI tools. <strong>These students do extremely well</strong> regardless of any exam result.</p>
+      </div>
+      <div class="card cv cv-yellow">
+        <div class="card-icon"><i data-lucide="graduation-cap"></i></div>
+        <h3>Category 2 — Degree Holders Without Skills</h3>
+        <p>A massive population. Hold degrees & certificates but lack employable skills. Result: unemployment, underemployment, frustration.</p>
+      </div>
+      <div class="card cv cv-red">
+        <div class="card-icon"><i data-lucide="repeat"></i></div>
+        <h3>Category 3 — Exam Loop Students</h3>
+        <p>Stuck for years cycling through UPSC, SSC, Banking, Railway, NEET repeats — without building any skill. Long-term career stagnation.</p>
+      </div>
+    </div>
+    <div class="quote">
+      "If I didn't crack IIT/NEET, I failed in life." — This belief is <strong>dangerous and false</strong>. Indian education rarely teaches multiple career pathways, entrepreneurship or alternative success models.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 — IT Education Status -->
+<section id="it-edu" class="wrap">
+  <div class="center" data-aos="fade-up">
+    <h2>Current Status of <span class="gradient-text">IT & Computer Education</span> in India</h2>
+    <p class="lead">The harsh truth: most computer education in Indian schools is outdated. Students learn <em>what</em> technology is — but never <em>how</em> it's used to solve real problems.</p>
+  </div>
+
+  <div class="compare" data-aos="fade-up">
+    <div class="col bad">
+      <h3><i data-lucide="x-circle"></i> What Schools Still Teach</h3>
+      <ul>
+        <li>Definitions and chapter Q&A</li>
+        <li>MS Office (Word, Excel, Paint)</li>
+        <li>Theory-heavy syllabus</li>
+        <li>Outdated lab work from the 2000s</li>
+        <li>"What is a computer?" — chapter-style content</li>
+        <li>Rote memorization for exams</li>
+      </ul>
+    </div>
+    <div class="col good">
+      <h3><i data-lucide="check-circle"></i> What Students Should Actually Learn</h3>
+      <ul>
+        <li>Practical AI usage & prompt engineering</li>
+        <li>Real coding with deployed projects</li>
+        <li>Cloud systems & automation</li>
+        <li>Cybersecurity fundamentals</li>
+        <li>Digital problem-solving</li>
+        <li>Software building & shipping</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Society Concerns section removed -->
+</section>
+
+<!-- SECTION 4 — Future Skills + Careers -->
+<section id="future-skills" class="wrap">
+  <div class="center" data-aos="fade-up">
+    <h2>The Future-Ready Skill Map <span class="gradient-text">by Age</span></h2>
+    <p class="lead">Age-appropriate learning matters. Pushing Python on a Class 3 child is just "Tuition 2.0 with tech branding." Here's what actually works.</p>
+  </div>
+
+  <div class="timeline" data-aos="fade-up">
+    <div class="tl-step s1">
+      <div class="age">AGE 7–10 · CLASS 3–5</div>
+      <h3>Curiosity & Confidence</h3>
+      <ul>
+        <li>Logical thinking & pattern games</li>
+        <li>Creativity & storytelling</li>
+        <li>Robotics play (sensors, lights)</li>
+        <li>Hands-on science experiments</li>
+        <li>Communication & observation</li>
+        <li>Visual / block-based programming</li>
+        <li>Digital literacy — NOT hardcore coding</li>
+      </ul>
+    </div>
+    <div class="tl-step s2">
+      <div class="age">AGE 11–14 · CLASS 6–8</div>
+      <h3>Building & Problem Solving</h3>
+      <ul>
+        <li>Visual coding → introductory text coding</li>
+        <li>Robotics with logic & control</li>
+        <li>Beginner AI concepts</li>
+        <li>App thinking & UX basics</li>
+        <li>Automation projects</li>
+        <li>Design thinking workshops</li>
+      </ul>
+    </div>
+    <div class="tl-step s3">
+      <div class="age">AGE 15+ · CLASS 9 ONWARDS</div>
+      <h3>Real-World Execution</h3>
+      <ul>
+        <li>Python & application development</li>
+        <li>Practical AI tools & integration</li>
+        <li>Cloud computing & deployment</li>
+        <li>Cybersecurity fundamentals</li>
+        <li>Data analytics & visualization</li>
+        <li>Entrepreneurship & freelancing</li>
+        <li>Real-world deployed projects</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Career fields table removed -->
+</section>
+
+<!-- SECTION 5 — Government -->
+<section id="govt" class="wrap">
+  <div class="center" data-aos="fade-up">
+    <h2>Government Initiatives & <span class="gradient-text">Their Limitations</span></h2>
+    <p class="lead">CBSE and NEP 2020 have made bold curriculum announcements. Execution on the ground is the real challenge.</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:40px" data-aos="fade-up">
+    <div class="card">
+      <div class="card-icon"><i data-lucide="flag"></i></div>
+      <h3>The Good News — Policy Direction</h3>
+      <ul style="list-style:none;padding:0;margin-top:10px">
+        <li style="padding:6px 0">✦ <strong>NEP 2020</strong> — competency-based learning, multi-disciplinary skills</li>
+        <li style="padding:6px 0">✦ <strong>CBSE Curriculum Shift</strong> — Computational Thinking & AI for Classes 3–8</li>
+        <li style="padding:6px 0">✦ <strong>Atal Tinkering Labs</strong> — 10,000+ schools across India</li>
+        <li style="padding:6px 0">✦ <strong>Coding & Robotics</strong> added to school subject lists</li>
+        <li style="padding:6px 0">✦ <strong>Skill India</strong> & <strong>PMKVY</strong> for vocational upskilling</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,rgba(232,17,35,.2),rgba(216,59,1,.2));border-color:rgba(232,17,35,.4);color:#FF8A95">
+        <i data-lucide="alert-triangle"></i>
+      </div>
+      <h3>The Reality — Execution Gaps</h3>
+      <ul style="list-style:none;padding:0;margin-top:10px">
+        <li style="padding:6px 0">✕ Teachers are <strong>not trained</strong> on AI / robotics themselves</li>
+        <li style="padding:6px 0">✕ Most schools lack hardware, kits, or working internet</li>
+        <li style="padding:6px 0">✕ Curriculum becomes another <strong>theory chapter</strong> in textbooks</li>
+        <li style="padding:6px 0">✕ Tier-2/3 schools have <strong>zero ecosystem support</strong></li>
+        <li style="padding:6px 0">✕ Government programs reach <em>some</em> schools, not all</li>
+        <li style="padding:6px 0">✕ No long-term mentorship or follow-through</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-top:40px" data-aos="fade-up">
+    <h3>Policy Announcement vs Ground Implementation</h3>
+    <div class="sub">Estimated implementation rates of major education initiatives in Tier-2/3 schools</div>
+    <div class="chart-wrap"><canvas id="chartGovt"></canvas></div>
+  </div>
+</section>
+
+<!-- SECTION 6 — Our Mission -->
+<section id="mission" class="wrap">
+  <div class="center" data-aos="fade-up">
+    <h2>Our Mission — <span class="gradient-text">The Nervescape Way</span></h2>
+    <div class="hero-tag">"A Future Skills & Innovation Ecosystem for Young Minds"</div>
+    <p class="lead">Nervescape is building India's most practical, ecosystem-driven learning experience for students. We combine <strong>hands-on innovation</strong>, <strong>industry-aligned mentorship</strong>, and <strong>real-world projects</strong> to prepare young minds — especially in Tier-2 and Tier-3 India — for the AI-driven economy. Our mission is to turn curiosity into capability, and capability into lifelong career confidence.</p>
+  </div>
+
+  <div class="grid-3" style="margin-top:40px" data-aos="fade-up">
+    <div class="card cv cv-blue">
+      <div class="card-icon"><i data-lucide="compass"></i></div>
+      <h3>The Core Problem We Solve</h3>
+      <p>Students today have theory, marks, and exams — but lack practical skills, confidence, innovation exposure, career direction, and real-world understanding. We build that bridge.</p>
+    </div>
+    <div class="card cv cv-cyan">
+      <div class="card-icon"><i data-lucide="layers"></i></div>
+      <h3>The 5 Gaps We Close</h3>
+      <ul style="list-style:none;padding:0;margin-top:6px;font-size:.93rem">
+        <li style="padding:4px 0;color:var(--text-dim)">• Exposure gap</li>
+        <li style="padding:4px 0;color:var(--text-dim)">• Practical learning gap</li>
+        <li style="padding:4px 0;color:var(--text-dim)">• Career awareness gap</li>
+        <li style="padding:4px 0;color:var(--text-dim)">• Confidence gap</li>
+        <li style="padding:4px 0;color:var(--text-dim)">• Industry readiness gap</li>
+      </ul>
+    </div>
+    <div class="card cv cv-purple">
+      <div class="card-icon"><i data-lucide="shield-check"></i></div>
+      <h3>Our Quality Guarantee</h3>
+      <p>Every Nervescape program is delivered with <strong>trained facilitators</strong>, <strong>verified curriculum</strong> and <strong>measurable outcomes</strong> — tracked term-by-term and shared with parents and school leaders.</p>
+    </div>
+  </div>
+
+  <!-- What we offer -->
+  <div class="provides" style="margin-top:70px" data-aos="fade-up">
+    <h3 class="center" style="margin-bottom:8px">What Nervescape Provides</h3>
+    <p class="center" style="color:var(--text-muted);max-width:760px;margin:0 auto 32px">A complete, integrated stack — infrastructure, curriculum, mentorship, community and outcomes — designed for schools that want real innovation, not paper compliance.</p>
+    <div class="provides-grid">
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="50">
+        <span class="p-num">01</span>
+        <div class="p-icon"><i data-lucide="bot"></i></div>
+        <h4>AI, Robotics &amp; Science Labs</h4>
+        <p>Turn-key innovation labs deployed inside schools — hardware, kits, curriculum &amp; trained facilitators bundled.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="100">
+        <span class="p-num">02</span>
+        <div class="p-icon"><i data-lucide="terminal"></i></div>
+        <h4>Hands-on IT Training</h4>
+        <p>Linux, Python, Cloud, AI &amp; Cybersecurity — always taught through projects students actually ship.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="150">
+        <span class="p-num">03</span>
+        <div class="p-icon"><i data-lucide="puzzle"></i></div>
+        <h4>Project-Based Programs</h4>
+        <p>Every term ends with a real artefact — a robot, an app, a model, a demo — not just a marksheet.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="200">
+        <span class="p-num">04</span>
+        <div class="p-icon"><i data-lucide="sparkles"></i></div>
+        <h4>AI-Powered Learning Platform</h4>
+        <p>Adaptive paths, personalised pacing, progress dashboards for students, parents and school leaders.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="250">
+        <span class="p-num">05</span>
+        <div class="p-icon"><i data-lucide="compass"></i></div>
+        <h4>Career Awareness</h4>
+        <p>Structured future-skill guidance covering 25+ modern careers — far beyond just doctor or engineer.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="300">
+        <span class="p-num">06</span>
+        <div class="p-icon"><i data-lucide="package"></i></div>
+        <h4>Low-Cost Robotics Kits</h4>
+        <p>Affordable, locally-sourced innovation kits so cost is never the reason a child can't experiment.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="350">
+        <span class="p-num">07</span>
+        <div class="p-icon"><i data-lucide="users"></i></div>
+        <h4>Innovation Clubs &amp; Workshops</h4>
+        <p>In-school maker clubs, weekend workshops and community meet-ups that sustain a culture of building.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="400">
+        <span class="p-num">08</span>
+        <div class="p-icon"><i data-lucide="user-check"></i></div>
+        <h4>Teacher &amp; Parent Programs</h4>
+        <p>Structured upskilling for teachers and orientation for parents — because the ecosystem must move together.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="450">
+        <span class="p-num">09</span>
+        <div class="p-icon"><i data-lucide="trophy"></i></div>
+        <h4>Hackathons &amp; Science Fairs</h4>
+        <p>Inter-school competitions and public showcases that turn learning into recognition and confidence.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="500">
+        <span class="p-num">10</span>
+        <div class="p-icon"><i data-lucide="lightbulb"></i></div>
+        <h4>Real-World Problem Solving</h4>
+        <p>Students tackle authentic local challenges — water, traffic, agriculture, accessibility — with technology.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="550">
+        <span class="p-num">11</span>
+        <div class="p-icon"><i data-lucide="badge-check"></i></div>
+        <h4>Portfolio &amp; Certifications</h4>
+        <p>Each child graduates with a verifiable digital portfolio of projects, skills and outcomes.</p>
+      </div>
+      <div class="provide-card" data-aos="zoom-in" data-aos-delay="600">
+        <span class="p-num">12</span>
+        <div class="p-icon"><i data-lucide="rocket"></i></div>
+        <h4>Innovation Ecosystem</h4>
+        <p>Mentors, alumni network, industry visits and internships — the connective tissue that pulls talent forward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7 — Why Early Learning -->
+<section id="approach" class="wrap" style="padding-top:120px">
+  <div class="center" data-aos="fade-up">
+    <h2>Why Early Learning Matters & <span class="gradient-text">How We Teach</span></h2>
+    <p class="lead">A Class 3 child doesn't need Python syntax or SQL queries — she needs curiosity, play and exposure. When we get the <em>method</em> right, early learning becomes a superpower; when we get it wrong, it becomes burnout in disguise.</p>
+  </div>
+
+  <!-- Brain dev fact -->
+  <div class="quote" data-aos="fade-up" style="max-width:900px;margin:30px auto">
+    <i data-lucide="brain" style="display:inline;vertical-align:middle"></i>
+    <strong>The Critical Window:</strong> 90% of a child's brain develops before age 8. The skills, curiosity, and confidence built between ages 7–10 shape the adult they become.
+    Starting practical innovation learning early — but <em>correctly</em> — is the single biggest advantage we can give a child.
+  </div>
+
+  <!-- What parents actually want block removed — already implicit in mission -->
+
+  <!-- Winning Formula -->
+  <div style="margin-top:60px" data-aos="fade-up">
+    <h3 class="center">The Nervescape Winning Formula</h3>
+    <p class="center" style="color:var(--text-muted);margin-top:6px">Our blueprint for every program we run</p>
+    <div class="formula">
+      <div class="f-box fb-cyan">
+        <div class="pct">70%</div>
+        <div class="lbl">Hands-on Building</div>
+        <div class="desc">Robots, sensors, kits, experiments, real projects</div>
+      </div>
+      <div class="f-box fb-blue">
+        <div class="pct">20%</div>
+        <div class="lbl">Interactive Digital</div>
+        <div class="desc">AI tools, visual coding, simulations, games</div>
+      </div>
+      <div class="f-box fb-magenta">
+        <div class="pct">10%</div>
+        <div class="lbl">Conceptual Theory</div>
+        <div class="desc">Just enough to understand the "why"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core skills — premium colorful grid -->
+  <div style="margin-top:100px;margin-bottom:40px" data-aos="fade-up">
+    <div class="center" style="margin-bottom:14px">
+      <div class="eyebrow"><span class="dot"></span> Outcomes</div>
+      <h3 style="font-size:clamp(1.6rem,3vw,2.2rem)">Core <span class="gradient-text">21st-Century Skills</span> We Build</h3>
+      <p style="color:var(--text-muted);max-width:680px;margin:10px auto 0;font-size:.98rem">Eight foundational capabilities woven into every Nervescape program — the building blocks of a future-ready mind.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card s-blue" data-aos="zoom-in" data-aos-delay="50">
+        <div class="skill-shape"></div>
+        <div class="skill-icon"><i data-lucide="brain-circuit"></i></div>
+        <h4>Analytical Thinking</h4>
+        <p>Break complex problems into clear, solvable parts.</p>
+      </div>
+      <div class="skill-card s-cyan" data-aos="zoom-in" data-aos-delay="100">
+        <div class="skill-shape"></div>
+        <div class="skill-icon"><i data-lucide="puzzle"></i></div>
+        <h4>Problem Solving</h4>
+        <p>Design, test and refine real solutions — not just answers.</p>
+      </div>
+      <div class="skill-card s-magenta" data-aos="zoom-in" data-aos-delay="150">
+        <div class="skill-shape"></div>
+        <div class="skill-icon"><i data-lucide="palette"></i></div>
+        <h4>Creativity</h4>
+        <p>Imagine, sketch and ship ideas that didn't exist before.</p>
+      </div>
+      <div class="skill-card s-purple" data-aos="zoom-in" data-aos-delay="200">
+        <div class="skill-shape"></div>
+        <div class="skill-icon"><i data-lucide="message-square"></i></div>
+        <h4>Communication</h4>
+        <p>Pitch, present and explain ideas with clarity and confidence.</p>
+      </div>
+      <div class="skill-card s-green" data-aos="zoom-in" data-aos-delay="250">
+        <div class="skill-shape"></div>
+        <div class="skill-icon"><i data-lucide="users"></i></div>
+        <h4>Collaboration</h4>
+        <p>Build together — the way the modern workplace really works.</p>
+      </div>
+      <div class="skill-card s-yellow" data-aos="zoom-in" data-aos-delay="300">
+        <div class="skill-shape"></div>
+        <div class="skill-icon"><i data-lucide="zap"></i></div>
+        <h4>Adaptability</h4>
+        <p>Pivot quickly as tools, tech and contexts evolve.</p>
+      </div>
+      <div class="skill-card s-orange" data-aos="zoom-in" data-aos-delay="350">
+        <div class="skill-shape"></div>
+        <div class="skill-icon"><i data-lucide="search"></i></div>
+        <h4>Curiosity</h4>
+        <p>Ask better questions — the single biggest career multiplier.</p>
+      </div>
+      <div class="skill-card s-red" data-aos="zoom-in" data-aos-delay="400">
+        <div class="skill-shape"></div>
+        <div class="skill-icon"><i data-lucide="hammer"></i></div>
+        <h4>Practical Execution</h4>
+        <p>Ship working things, not just plans on paper.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8 — Who we serve -->
+<section id="outcomes" class="wrap" style="padding-top:120px">
+  <div class="center" data-aos="fade-up">
+    <h2>Who We Serve</h2>
+  </div>
+
+  <div class="grid-3" style="margin-top:40px" data-aos="fade-up">
+    <div class="card cv cv-cyan">
+      <div class="card-icon"><i data-lucide="graduation-cap"></i></div>
+      <h3>Students (Class 3 – Class 12)</h3>
+      <p>Curious learners in Tier-2 & Tier-3 India who deserve the same exposure as metro-city kids — without metro-city costs.</p>
+    </div>
+    <div class="card cv cv-blue">
+      <div class="card-icon"><i data-lucide="school"></i></div>
+      <h3>Schools & Institutions</h3>
+      <p>Schools that want to deliver on NEP 2020 promises with real, working innovation labs — not paper compliance.</p>
+    </div>
+    <div class="card cv cv-magenta">
+      <div class="card-icon"><i data-lucide="home"></i></div>
+      <h3>Parents & Families</h3>
+      <p>Families wanting their children to be future-ready, confident, expressive — and prepared for jobs we cannot yet name.</p>
+    </div>
+  </div>
+
+  <!-- Outcomes section removed -->
+
+  <!-- Why Choose Us -->
+  <div style="margin-top:70px" data-aos="fade-up">
+    <h3 class="center" style="margin-bottom:24px">Why Choose Nervescape</h3>
+    <div class="grid-3">
+      <div class="card cv cv-blue">
+        <div class="card-icon"><i data-lucide="map-pin"></i></div>
+        <h4>Built for Bharat</h4>
+        <p>Designed for Tier-2 / Tier-3 — affordable, scalable, locally relevant. Not metro-only.</p>
+      </div>
+      <div class="card cv cv-orange">
+        <div class="card-icon"><i data-lucide="wrench"></i></div>
+        <h4>70% Hands-On</h4>
+        <p>Students don't watch videos — they build robots, ship projects, present demos.</p>
+      </div>
+      <div class="card cv cv-magenta">
+        <div class="card-icon"><i data-lucide="gem"></i></div>
+        <h4>Our Real Moat</h4>
+        <p>Affordable hands-on innovation exposure is far harder to copy than any "AI course."</p>
+      </div>
+      <div class="card cv cv-green">
+        <div class="card-icon"><i data-lucide="graduation-cap"></i></div>
+        <h4>Outcomes Over Marks</h4>
+        <p>We measure confidence, projects, and curiosity — not just certificates.</p>
+      </div>
+      <div class="card cv cv-purple">
+        <div class="card-icon"><i data-lucide="users-2"></i></div>
+        <h4>Ecosystem, Not Course</h4>
+        <p>Mentors, peers, labs, fairs, hackathons — a community, not a syllabus.</p>
+      </div>
+      <div class="card cv cv-cyan">
+        <div class="card-icon"><i data-lucide="shield"></i></div>
+        <h4>Parent + Teacher Aligned</h4>
+        <p>We educate the whole ecosystem — so children get reinforcement at home & in school.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="wrap">
+  <div class="cta-banner" data-aos="zoom-in">
+    <div class="eyebrow"><span class="dot"></span> Join the Movement</div>
+    <h2>Let's Build India's Future <span class="gradient-text">— One Curious Mind at a Time</span></h2>
+    <p class="lead">Partner with Nervescape to bring a Future Skills & Innovation Ecosystem to your school, city, or community. We're looking for forward-thinking schools, educators, and parents who refuse to settle for outdated education.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="contact.html">Partner With Us →</a>
+      <a class="btn btn-ghost" href="about.html">Read Our Story</a>
+    </div>
+  </div>
+
+  <!-- References link -->
+  <div class="refs" style="margin-top:40px;text-align:center" data-aos="fade-up">
+    <p style="font-size:.82rem;color:var(--text-muted)">All statistics in this document are drawn from publicly available government and industry reports (NTA, WEF, NEP 2020, India Skills Report 2025, ASER, NASSCOM and others). <a href="references.html" style="color:#7FE3EC">View full references &amp; sources →</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">
+    <div class="brand-mark">N</div>
+    <span>Nervescape</span>
+  </div>
+  <p>A Future Skills & Innovation Ecosystem for Young Minds</p>
+  <p style="margin-top:8px;font-size:.78rem">© 2026 Nervescape · Vision Document v1.0 · Built for Bharat</p>
+</footer>
+
+<script>
+  // Initialize AOS
+  AOS.init({duration:800,once:true,offset:60});
+
+  // Lucide icons
+  lucide.createIcons();
+
+  // Animated counters
+  function animateCount(el){
+    const target = parseFloat(el.dataset.count);
+    const duration = 1800;
+    const start = performance.now();
+    const isDecimal = target % 1 !== 0;
+    function tick(now){
+      const p = Math.min(1,(now-start)/duration);
+      const eased = 1 - Math.pow(1-p, 3);
+      const val = target * eased;
+      el.textContent = isDecimal ? val.toFixed(1) : Math.floor(val);
+      if(p < 1) requestAnimationFrame(tick);
+      else el.textContent = isDecimal ? target.toFixed(1) : target;
+    }
+    requestAnimationFrame(tick);
+  }
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ animateCount(e.target); io.unobserve(e.target); }
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Chart.js defaults
+  Chart.defaults.color = '#A8B4C8';
+  Chart.defaults.font.family = "'Inter','Segoe UI',sans-serif";
+  Chart.defaults.borderColor = 'rgba(255,255,255,0.08)';
+
+  const grid = {color:'rgba(255,255,255,0.06)'};
+
+  // 1. Schools vs Real World focus
+  new Chart(document.getElementById('chartFocus'), {
+    type:'bar',
+    data:{
+      labels:['Memorization','Problem Solving','Communication','Creativity','Adaptability','Technical Execution'],
+      datasets:[
+        {label:'School Emphasis (%)',data:[85,20,25,15,18,22],backgroundColor:'rgba(232,17,35,0.65)',borderRadius:6},
+        {label:'Real-World Need (%)',data:[15,90,85,80,88,82],backgroundColor:'rgba(0,183,195,0.85)',borderRadius:6}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom'}},
+      scales:{x:{grid},y:{grid,beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}}}
+    }
+  });
+
+  // 2. Tier comparison radar
+  new Chart(document.getElementById('chartTier'),{
+    type:'radar',
+    data:{
+      labels:['Robotics Labs','Coding Clubs','Internships','Mentorship','Hackathons','Industry Exposure','Startup Culture'],
+      datasets:[
+        {label:'Tier-1 (Metro)',data:[85,90,80,85,75,90,85],backgroundColor:'rgba(0,120,212,0.25)',borderColor:'#0078D4',borderWidth:2,pointBackgroundColor:'#0078D4'},
+        {label:'Tier-2 / Tier-3',data:[15,20,12,18,10,20,15],backgroundColor:'rgba(180,0,158,0.25)',borderColor:'#B4009E',borderWidth:2,pointBackgroundColor:'#B4009E'}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom'}},
+      scales:{r:{angleLines:{color:'rgba(255,255,255,.1)'},grid:{color:'rgba(255,255,255,.08)'},pointLabels:{color:'#EAF1FB',font:{size:11}},ticks:{display:false,max:100,min:0}}}
+    }
+  });
+
+  // 3. JEE funnel
+  new Chart(document.getElementById('chartFunnel'),{
+    type:'bar',
+    data:{
+      labels:['JEE Main Aspirants','JEE Adv. Qualifiers','IIT Seats Filled','Top 10 IIT Seats'],
+      datasets:[{
+        label:'Approx. Count',
+        data:[1400000,180000,17000,4000],
+        backgroundColor:['#0078D4','#00B7C3','#FFB900','#E81123'],
+        borderRadius:8
+      }]
+    },
+    options:{
+      indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x.toLocaleString()+' students'}}},
+      scales:{x:{grid,type:'logarithmic',ticks:{callback:v=>v.toLocaleString()}},y:{grid:{display:false}}}
+    }
+  });
+
+  // 4. NEET donut
+  new Chart(document.getElementById('chartNeet'),{
+    type:'doughnut',
+    data:{
+      labels:['Did Not Qualify','Qualified But No MBBS Seat','Got MBBS Seat'],
+      datasets:[{
+        data:[1180000,1150000,110000],
+        backgroundColor:['#E81123','#FFB900','#00B7C3'],
+        borderColor:'#0a0e1a',borderWidth:3
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{
+        legend:{position:'bottom'},
+        tooltip:{callbacks:{label:c=>c.label+': '+c.parsed.toLocaleString()}}
+      }
+    }
+  });
+
+  // 5. Govt policy vs ground implementation
+  new Chart(document.getElementById('chartGovt'),{
+    type:'bar',
+    data:{
+      labels:['NEP 2020 Skill Curriculum','Atal Tinkering Labs','CBSE CT & AI (Class 3–8)','Coding in Schools','Teacher AI Training','Industry Mentorship'],
+      datasets:[
+        {label:'Policy Ambition',data:[100,95,100,90,80,75],backgroundColor:'rgba(0,120,212,0.85)',borderRadius:6},
+        {label:'Tier-2/3 Ground Reality',data:[28,18,22,15,8,5],backgroundColor:'rgba(232,17,35,0.75)',borderRadius:6}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom'}},
+      scales:{x:{grid:{display:false}},y:{grid,beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}}}
+    }
+  });
+</script>
+</body>
+</html>
